@@ -1,0 +1,8 @@
+// which objects the draw calls belong to
+frame(1); await __app.fly({ route: 'KUL-KNO', aircraft: 'b738', auto: true, weather: 'cloudy', slot: 'morning' }); g.boarding.finish(); for (let i = 0; i < 60; i++) { frame(0); if (i % 8 === 0) await sleep(1); }
+const R = g.renderer, D = R.renderBufferDirect, by = {}, passes = []; let n = 0; const rr = R.render; R.render = function (s, c) { const t = N.now(), n0 = n; rr.call(this, s, c); passes.push([s === g.scene ? 'scene' : s.name || 'other', c.layers.mask, n - n0, +(N.now() - t).toFixed(2)]); };
+const top = (o) => { let p = o, L = []; while (p && p !== g.scene) { L.push(p.name || p.type); p = p.parent; } return L.reverse().slice(0, 2).join('/'); };
+R.renderBufferDirect = function (c, s, geo, m, o, gr) { n++; const k = top(o) + ' | ' + (o.isInstancedMesh ? 'inst ' : '') + m.type + (m.transparent ? ' tr' : ''); (by[k] ||= [0, new Set(), new Set()])[0]++; by[k][1].add(geo.uuid); by[k][2].add(m.uuid); return D.call(this, c, s, geo, m, o, gr); };
+frame(1); R.renderBufferDirect = D; log('PASS', JSON.stringify(passes)); for (const [k, v] of Object.entries(by).sort((a, b) => b[1][0] - a[1][0]).slice(0, 40)) log('CALL', v[0], 'geos', v[1].size, 'mats', v[2].size, k);
+let vis = 0, all = 0; const w = (o, v) => { all++; v = v && o.visible; if (v) vis++; for (const c of o.children) w(c, v); }; w(g.scene, true); log('OBJ', all, 'visible', vis, 'parked', g.parked.length, 'visible', g.parked.filter((p) => p.root.visible).length);
+const cnt = {}; g.scene.children.forEach((o) => { let k = 0; o.traverse(() => k++); const q = (o.name || o.type) + (o.visible ? '' : ' hidden'); cnt[q] = (cnt[q] || 0) + k; }); log('ROOTS', JSON.stringify(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 14)));

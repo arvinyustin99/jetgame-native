@@ -1,0 +1,6 @@
+const LIST = ["b738","b739","b38m","b788","b772","a359","b753","a20n","l101","a35k","at76","at46","c180","b77w"];
+// starts one flight and draws it: errors, triangles, picture
+const tryOne = async (name, o) => { const e0 = globalThis.__errors || 0, t0 = N.now(); let err = ''; try { await __app.fly({ auto: true, weather: 'fair', slot: 'morning', ...o }); g.boarding.finish(); g.last = tv; for (let i = 0; i < 12; i++) { frame(1); await sleep(1); } } catch (e) { err = String(e && e.message || e); } const s = st(); const bad = err || (globalThis.__errors || 0) > e0 || g.state !== 'playing' || !Number.isFinite(g.ac.x) || !(g.mission.boxes.length > 1) || g.spec.id !== o.aircraft;
+  log(bad ? 'BAD' : 'ok', name, 'type', g.spec.id, 'stage', g.stage.from + '-' + g.stage.to, 'boxes', g.mission.boxes.length, 'gpu', s.gpu, 'mem', s.memMB, 'load', ((N.now() - t0) / 1000).toFixed(1) + 's', err); return !bad; };
+const back = async () => { document.querySelector('#btn-exit') && 0; g.state = 'results'; };
+const A = [...new Set(document.querySelectorAll('#aircraft [data-id]').map((e) => e.dataset ? e.dataset.id : e.getAttribute('data-id')))]; const L = A.length ? A : LIST; log('types', L.length, L.join(' ')); let ok = 0; for (const a of L) { if (await tryOne(a, { route: 'CGK-SIN', aircraft: a })) ok++; N.shot(a); await back(); } log('SUM', ok, 'of', L.length);

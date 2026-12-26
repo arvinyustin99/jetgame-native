@@ -1,0 +1,12 @@
+.DS_Store
+# copied from jetgame by app/sync.py
+web/
+web-new/
+web-old/
+# made by app/build.sh and app/t.sh
+app/build/
+app/out/
+# compiled helpers
+harness/imgdiff
+harness/sheet
+harness/webrun

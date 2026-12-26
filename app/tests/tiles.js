@@ -1,0 +1,5 @@
+// share of the 2D picture that is drawn again; with --checktiles each picture is compared with one drawn as a whole
+const CHECK = false;
+frame(1); for (const slot of ['morning', 'night']) { await __app.fly({ route: 'KUL-KNO', aircraft: 'b738', auto: true, weather: 'cloudy', slot }); g.boarding.finish(); let a = st(); const N1 = CHECK ? 60 : 300;
+  const part = async (n) => { a = st(); for (let i = 0; i < N1; i++) { frame(0); await sleep(CHECK ? 25 : 2); } await sleep(200); const b = st(); log('TILES', slot, n, 'drawn again', ((b.tiles - a.tiles) / Math.max(1, b.tilesAll - a.tilesAll) * 100).toFixed(1) + ' %', 'checked', b.checks, 'largest difference', b.worst); N.shot(slot + '-' + n); };
+  frame(1); await part('taxi'); const s = [g.render, g.hud.draw, g.minimap.draw], z = () => {}; g.render = g.hud.draw = g.minimap.draw = z; let n = 0; while ((g.mission.phase !== 'ENROUTE' || g.ac.agl < 3000) && n++ < 20000) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __frame(tv, 0); if (n % 40 === 0) await sleep(0); } [g.render, g.hud.draw, g.minimap.draw] = s; g.timeScale = 1; await part('climb'); g.toMenu(); frame(1); }

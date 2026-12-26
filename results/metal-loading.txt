@@ -1,0 +1,3 @@
+air loading test 1440 4x: calm median 4.09 worst 14.62 | while loading (190 ms, 45 frames) median 4.14 p99 5.75 worst 5.75
+air loading test 1440 4x: calm median 5.44 worst 14.57 | while loading (88 ms, 18 frames) median 5.07 p99 5.33 worst 5.33
+air loading test 1440 4x: calm median 3.76 worst 78.33 | while loading (173 ms, 42 frames) median 4.15 p99 4.93 worst 4.93

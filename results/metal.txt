@@ -1,0 +1,10 @@
+stand: 402 objects, drawn 199, triangles 681901; shader compile 155 ms incl. JSON, upload 795 ms, pipelines 2 ms; memory 1101 MB (buffers 478, textures 466), GPU allocated 1016 MB
+720       cpu 0.10  gpu 0.75  total 1.11  p99 1.60  worst 1.91
+1440      cpu 0.11  gpu 0.97  total 1.35  p99 1.99  worst 2.58
+1440 4x   cpu 0.10  gpu 1.11  total 1.49  p99 2.00  worst 6.40
+2160 4x   cpu 0.11  gpu 1.54  total 1.94  p99 3.19  worst 3.74
+air: 412 objects, drawn 312, triangles 2884161; shader compile 68 ms incl. JSON, upload 841 ms, pipelines 2 ms; memory 1174 MB (buffers 482, textures 466), GPU allocated 1019 MB
+720       cpu 0.19  gpu 2.48  total 3.03  p99 6.57  worst 11.63
+1440      cpu 0.18  gpu 2.82  total 3.33  p99 6.82  worst 11.09
+1440 4x   cpu 0.18  gpu 3.14  total 3.67  p99 11.75  worst 23.67
+2160 4x   cpu 0.19  gpu 3.70  total 4.26  p99 8.19  worst 17.57

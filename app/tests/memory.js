@@ -1,0 +1,7 @@
+// starts one flight and draws it: errors, triangles, picture
+const tryOne = async (name, o) => { const e0 = globalThis.__errors || 0, t0 = N.now(); let err = ''; try { await __app.fly({ auto: true, weather: 'fair', slot: 'morning', ...o }); g.boarding.finish(); g.last = tv; for (let i = 0; i < 12; i++) { frame(1); await sleep(1); } } catch (e) { err = String(e && e.message || e); } const s = st(); const bad = err || (globalThis.__errors || 0) > e0 || g.state !== 'playing' || !Number.isFinite(g.ac.x) || !(g.mission.boxes.length > 1) || g.spec.id !== o.aircraft;
+  log(bad ? 'BAD' : 'ok', name, 'type', g.spec.id, 'stage', g.stage.from + '-' + g.stage.to, 'boxes', g.mission.boxes.length, 'gpu', s.gpu, 'mem', s.memMB, 'load', ((N.now() - t0) / 1000).toFixed(1) + 's', err); return !bad; };
+const back = async () => { document.querySelector('#btn-exit') && 0; g.state = 'results'; };
+// memory after one flight start at each of ten airports
+const L = ['CGK-SIN', 'SIN-CGK', 'DPS-CGK', 'KNO-CGK', 'SUB-CGK', 'UPG-CGK', 'PEN-CGK', 'PDG-CGK', 'YIA-CGK', 'MDC-MNA', 'CGK-SIN'];
+for (const r of L) { await tryOne(r, { route: r, aircraft: 'b738' }); N.gc(); await sleep(300); const s = st(); log('  mem', s.memMB, 'metal', s.metalMB, 'buf', s.bufMB, 'tex', s.texMB, 'geo', g.renderer.info.memory.geometries, 'canvases', s.canvases, s.canvasMB, 'built', g.world.airportMeshes.filter((a) => a.group.children.length).map((a) => a.ap.id).join(' ')); await back(); }

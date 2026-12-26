@@ -1,0 +1,7 @@
+// x4 from the gate to the gate with the Z key, autopilot flying; steps of 1/60 s as on the screen
+const run = async (auto) => { await __app.fly({ route: 'KUL-KNO', weather: 'cloudy', slot: 'morning', aircraft: 'b738', auto }); g.boarding.finish(); g.last = tv; frame(0); __key('keydown', 'KeyZ'); __key('keyup', 'KeyZ'); frame(0); __key('keydown', 'KeyZ'); __key('keyup', 'KeyZ'); frame(1); };
+await run(false); log('flying yourself, at the gate: x' + g.timeScale); await run(true); log('autopilot, at the gate: x' + g.timeScale);
+for (let i = 0; i < 6; i++) frame(1); N.shot('fast'); const js = []; for (let i = 0; i < 120; i++) { frame(0); N.wait(); js.push(__t.js); } log('js ms at x4', med(js).toFixed(1), 'p99', pct(js, 0.99).toFixed(1));
+const m = g.mission; g.render = g.hud.draw = g.minimap.draw = () => {}; let ph = '', n = 0, low = 0;
+while (g.state === 'playing' && n < 300000) { for (let i = 0; i < 40 && g.state === 'playing'; i++) { tv += FR; g.nextFrameT = undefined; __timers(); g.frame(tv); n++; __app.tick(); if (g.state === 'playing' && g.timeScale !== 4) low++; if (m.phase !== ph) { ph = m.phase; log(ph, 'x' + g.timeScale, 'flight time', Math.round(m.t)); } } await sleep(0); }
+log('END', g.state, 'failed', m.failed, 'frames not at x4:', low, 'touchdown', m.touchdown && Math.round(m.touchdown.vs), 'fpm', document.querySelector('#res-total').textContent, document.querySelector('#res-grade').textContent, 'on screen this takes', (n / 3600).toFixed(1), 'min, errors', globalThis.__errors || 0);

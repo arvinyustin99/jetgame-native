@@ -1,0 +1,4 @@
+// the airport from the air, before and after the lower brightness
+frame(1); const fly = async (stop) => { const z = () => {}; g.render = g.hud.draw = g.minimap.draw = z; let n = 0; while (!stop() && n++ < 60000) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __frame(tv, 0); if (n % 40 === 0) await sleep(0); } delete g.render; delete g.hud.draw; delete g.minimap.draw; g.timeScale = 1; };
+for (const slot of ['night', 'morning']) { await __app.fly({ route: 'KUL-KNO', aircraft: 'b738', auto: true, weather: 'fair', slot }); g.boarding.finish(); await fly(() => g.mission.phase === 'LANDING' || (g.mission.phase === 'APPROACH' && g.ac.agl < 170)); await sleep(300);
+  for (const k of [0, 1]) { g.paused = true; for (let i = 0; i < 12; i++) { __air = k; frame(1); await sleep(5); } g.paused = false; N.shot(slot + (k ? '-after' : '-before')); } log('AT', g.mission.phase, g.ac.agl | 0); g.toMenu(); frame(1); }

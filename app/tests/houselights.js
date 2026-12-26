@@ -1,0 +1,9 @@
+// houses and aircraft lights after dark: approach, short final, a low look at the houses, taxi
+frame(1); const fly = async (stop) => { const z = () => {}; g.render = g.hud.draw = g.minimap.draw = z; let n = 0; while (!stop() && n++ < 60000) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __frame(tv, 0); if (n % 40 === 0) await sleep(0); } delete g.render; delete g.hud.draw; delete g.minimap.draw; g.timeScale = 1; };
+const settle = async (n = 30) => { for (let i = 0; i < n; i++) { frame(1); await sleep(4); } };
+for (const [route, slot] of [['KUL-KNO', 'night'], ['UPG-DPS', 'night']]) { await __app.fly({ route, aircraft: 'b738', auto: true, weather: 'fair', slot }); g.boarding.finish(); if (route === 'KUL-KNO') { await settle(60); N.shot('taxi'); }
+  const id = route.slice(4); await fly(() => (g.mission.phase === 'LANDING' || g.mission.phase === 'APPROACH') && g.ac.agl < 260); await settle(); N.shot(id + '-far'); await fly(() => g.ac.agl < 90 || g.ac.onGround); await settle(); N.shot(id + '-near');
+  // the camera low over the houses beside the runway
+  const H = g.world.chunks || g.world.terrain, L = []; const ap = g.airports.find((a) => a.id === id), hm = Object.values(g.world).find((o) => o && o.houses && o.houses.tiles); log('MAP', !!hm); if (hm) { let b = null, bn = 1e9; for (const T of hm.houses.tiles.values()) for (const h of T) { const d = Math.hypot(h.x - g.ac.x, h.z - g.ac.z); if (d < bn && d > 250) { bn = d; b = h; } } log('HOUSE', bn | 0, JSON.stringify(b)); const uc = g.updateCamera, hh = g.hud.draw; g.paused = true; g.updateCamera = function () { const c = g.camera, y = g.world.ground(b.x, b.z).h; c.position.set(b.x + 60, y + 24, b.z + 70); c.lookAt(b.x - 60, y, b.z - 60); c.updateMatrixWorld(); }; await settle(60); N.shot(id + '-low'); g.updateCamera = uc; g.paused = false; }
+  g.toMenu(); frame(1); }
+log('errors', globalThis.__errors || 0);

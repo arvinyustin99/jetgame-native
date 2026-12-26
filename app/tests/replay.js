@@ -1,0 +1,21 @@
+// the landing replay: a landing at CGK 25R on autopilot, the three views, tyre smoke, tail-strike sparks, the video, and nothing left afterwards
+const Z = () => {}, R0 = g.render, H0 = g.hud.draw, M0 = g.minimap.draw, skip = (on) => { g.render = on ? Z : R0; g.hud.draw = on ? Z : H0; g.minimap.draw = on ? Z : M0; };
+Object.assign(g.customForm, { ap: 'CGK', mode: 'landing', rw: '25R', proc: 'random', gate: 'random', seed: 3 }); g.weather = 'fair'; g.last = tv;
+for (let i = 0; i < 5; i++) { frame(1); await sleep(2); } __app.auto = true; await g.startStage(g.customStage()); g.boarding.finish(); skip(true); let n = 0;
+while (g.state === 'playing' && n < 90000) { for (let i = 0; i < 40 && g.state === 'playing'; i++) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __timers(); g.frame(tv); n++; } await sleep(0); }
+skip(false); log('state', g.state, g.mission.phase, 'autopilot', !!g.autopilot, 'samples', g.recorder && g.recorder.n, 'errors', globalThis.__errors || 0);
+const r = g.replay, wait = async (k) => { for (let i = 0; i < k; i++) { frame(1); await sleep(2); } N.wait(); }; document.querySelector('#btn-watch').click(); const B = r.rec.buf; let td = 0; for (let i = 0; i < r.rec.n; i++) if (B[i * 20 + 18] > 0.5) { td = B[i * 20]; break; }
+const go = async (v, zoom, t, name) => { r.setView(v); r.setZoom(zoom); r.seek(t - 1.5); g.touchFx.clear(); r.playing = true; while (r.t < t) { frame(1); await sleep(1); } r.playing = false; await wait(3); N.shot(name); log('SHOT', name, r.t.toFixed(2), 'gpu', st().gpu); };
+log('START', (Math.hypot(B[1], B[3]) / 1852).toFixed(3), 'NM from the threshold, ft', Math.round(B[2] / 0.3048), '|', document.querySelector('#res-replay-note').textContent);
+await go('chase', 0.6, 3, '1-chase'); await go('belly', 0.35, 8, '2-belly'); await go('papi', 0.1, 5, '3-papi'); await go('papi', 0.3, td + 0.9, '4-smoke');
+// the end of the recording, the camera's place and its shake
+let slow = 0; for (let i = 0; i < r.rec.n; i++) if (B[i * 20 + 18] > 0.5 && B[i * 20 + 8] < 30 * 0.514444) { slow = B[i * 20]; break; }
+const S = r.spot, dur = r.rec.duration, C = g.camera; let near = 1e9, pass = 0; for (let i = 0; i < r.rec.n; i++) { const d = Math.hypot(B[i * 20 + 1] + r.rec.thr.x - S.x, B[i * 20 + 3] + r.rec.thr.z - S.z); if (d < near) { near = d; pass = B[i * 20]; } }
+log('RECORD', 'touchdown', td.toFixed(1), 'below 30 kt', slow.toFixed(1), 'end', dur.toFixed(1), 'after', (dur - slow).toFixed(2), 'last kt', (B[(r.rec.n - 1) * 20 + 8] / 0.514444).toFixed(1), 'camera past PAPI m', S.lampD.toFixed(0), 'nearest m', near.toFixed(0), 'at', pass.toFixed(1), 'half span', r.span / 2);
+r.setView('papi'); r.setZoom(0.3); let mx = 0, my = 0, jump = 0, px = 0, py = 0, seen = 0, all = 0; // where the aircraft sits in the picture (-1..1), every 1/30 s
+for (let t = 0; t <= dur; t += 1 / 30) { r.rec.sample(t, r.ac); r.t = t; r.camera(C); const e = C.matrixWorldInverse.copy(C.matrixWorld).invert().elements, x = r.ac.x, y = r.ac.y, z = r.ac.z, w = -(e[2] * x + e[6] * y + e[10] * z + e[14]), h = Math.tan(C.fov * Math.PI / 360), u = (e[0] * x + e[4] * y + e[8] * z + e[12]) / w / h, v = (e[1] * x + e[5] * y + e[9] * z + e[13]) / w / h; all++; if (Math.abs(u) < C.aspect && Math.abs(v) < 1) seen++; mx = Math.max(mx, Math.abs(u)); my = Math.max(my, Math.abs(v)); if (t) jump = Math.max(jump, Math.hypot(u - px, v - py)); px = u; py = v; }
+log('SHAKE', 'largest offset, parts of half the height', mx.toFixed(3), my.toFixed(3), 'largest step a picture', jump.toFixed(4), 'aircraft in the picture', seen, 'of', all);
+await go('papi', 0.35, pass - 4, '6-before'); await go('papi', 0.35, pass, '7-pass'); await go('papi', 0.35, slow, '8-slow'); await go('papi', 0.35, dur - 0.1, '9-end');
+for (let i = 0; i < r.rec.n; i++) { const t = B[i * 20]; if (t > td - 1 && t < td + 2) B[i * 20 + 5] = 11.3 * Math.PI / 180; } await go('chase', 0.6, td + 1.2, '5-sparks');
+r.rec.n = Math.min(r.rec.n, 600); r.setView('papi'); r.setZoom(0.25); const t0 = N.now(); document.querySelector('#rp-save').click(); while (r.saving) { frame(1); await sleep(1); }
+await wait(3); log('END video', document.querySelector('#res-replay-note').textContent, 'ms', Math.round(N.now() - t0), 'state', g.state, 'left', r.rec, g.recorder, r.ac, 'errors', globalThis.__errors || 0);

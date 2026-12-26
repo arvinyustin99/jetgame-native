@@ -1,0 +1,21 @@
+{
+ "note": "JETGAME-NATIVE ONLY (test copy). KUL-KNO made for the native test: FICTIONAL direct route by PUGER, a real fix of both charted KNO arrivals. No KUL SID yet (charts to come): straight out on the runway heading, then PUGER.",
+ "route": {
+  "01": {
+   "WMKK": {
+    "next": [
+     "PUGER"
+    ]
+   },
+   "PUGER": {
+    "next": [
+     "WIMM"
+    ]
+   },
+   "WIMM": {
+    "next": []
+   }
+  }
+ },
+ "waypoints": []
+}

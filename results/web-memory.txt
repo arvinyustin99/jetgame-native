@@ -1,0 +1,6 @@
+com.apple.WebKit.GPU
+com.apple.WebKit.GPU [91610]: 64-bit    Footprint: 320 MB (16384 bytes per page)
+9760 KB        0 B          0 B         42    Owned physical footprint (unmapped) (graphics)
+com.apple.WebKit.WebContent
+com.apple.WebKit.WebContent [91612]: 64-bit    Footprint: 2964 MB (16384 bytes per page)
+1404 MB        0 B      3824 KB        692    Owned physical footprint (unmapped) (graphics)

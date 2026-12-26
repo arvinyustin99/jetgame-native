@@ -1,0 +1,264 @@
+{
+ "csv": [
+  "KUL-KNO,Kuala Lumpur - Medan,KUL,WMKK,Kuala Lumpur International Airport,Sepang / Kuala Lumpur,KNO,WIMM,Kualanamu International Airport,Medan / Deli Serdang,180,55,6,42,direct,Modelled route (native test copy only)",
+  "KNO-KUL,Kuala Lumpur - Medan,KNO,WIMM,Kualanamu International Airport,Medan / Deli Serdang,KUL,WMKK,Kuala Lumpur International Airport,Sepang / Kuala Lumpur,180,55,6,42,direct,Modelled route (native test copy only)"
+ ],
+ "waypoints": [
+  {
+   "route_id": "KUL-KNO",
+   "corridor": "Kuala Lumpur - Medan",
+   "origin": {
+    "iata": "KUL",
+    "icao": "WMKK",
+    "airport": "Kuala Lumpur International Airport",
+    "city": "Sepang / Kuala Lumpur"
+   },
+   "destination": {
+    "iata": "KNO",
+    "icao": "WIMM",
+    "airport": "Kualanamu International Airport",
+    "city": "Medan / Deli Serdang"
+   },
+   "distance_nm": 180,
+   "path_nm": 189,
+   "est_flight_duration_min": 55,
+   "daily_flights_avg": 6,
+   "ats_airway": "direct",
+   "departure_runway": "32L",
+   "arrival_runway": "23",
+   "cruise_level": "FL240",
+   "route_string": "WMKK/32L PUGER WIMM/23",
+   "source": {
+    "type": "airway route (generated)",
+    "reference": "data/procedures/enroute/56_WMKK_WIMM.json",
+    "note": "Native test copy: direct PUGER, then the Kualanamu arrival"
+   },
+   "waypoints": [
+    {
+     "sequence": 1,
+     "code": "WMKK",
+     "description": "Kuala Lumpur International Airport (Departure, runway 32L)",
+     "phase": "SID / Initial Climb",
+     "airway": "direct",
+     "position": {
+      "latitude": 2.72829,
+      "longitude": 101.70801
+     },
+     "altitude_ft": 100,
+     "flight_level": "100 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": true,
+     "source": "OurAirports"
+    },
+    {
+     "sequence": 2,
+     "code": "KUL32LD",
+     "description": "Departure fix, runway 32L heading + 8 NM (extrapolated)",
+     "phase": "SID / Initial Climb",
+     "airway": "SID (extrapolated)",
+     "position": {
+      "latitude": 2.85396,
+      "longitude": 101.62378
+     },
+     "altitude_ft": 3100,
+     "flight_level": "3100 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": false,
+     "source": "extrapolated"
+    },
+    {
+     "sequence": 3,
+     "code": "PUGER",
+     "description": "Enroute fix PUGER",
+     "phase": "Cruise",
+     "airway": "direct",
+     "position": {
+      "latitude": 3.39972,
+      "longitude": 100.29194
+     },
+     "altitude_ft": 24000,
+     "flight_level": "FL240",
+     "recommended_airspeed_kts": 471,
+     "airspeed_type": "TAS",
+     "verified": true,
+     "source": "Flight Plan Database navdata"
+    },
+    {
+     "sequence": 4,
+     "code": "KNO23J",
+     "description": "Arrival join point, 30° intercept to the runway 23 final (extrapolated)",
+     "phase": "STAR / Descent",
+     "airway": "STAR / approach (extrapolated)",
+     "position": {
+      "latitude": 3.81347,
+      "longitude": 99.10412
+     },
+     "altitude_ft": 5100,
+     "flight_level": "5100 FT",
+     "recommended_airspeed_kts": 220,
+     "airspeed_type": "IAS",
+     "verified": false,
+     "source": "extrapolated"
+    },
+    {
+     "sequence": 5,
+     "code": "KNO23",
+     "description": "Initial approach fix, 12 NM final runway 23 (extrapolated)",
+     "phase": "Final Approach",
+     "airway": "STAR / approach (extrapolated)",
+     "position": {
+      "latitude": 3.79164,
+      "longitude": 99.02358
+     },
+     "altitude_ft": 3500,
+     "flight_level": "3500 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": false,
+     "source": "extrapolated"
+    },
+    {
+     "sequence": 6,
+     "code": "WIMM",
+     "description": "Kualanamu International Airport (Arrival, runway 23)",
+     "phase": "Final Approach",
+     "airway": "direct",
+     "position": {
+      "latitude": 3.63787,
+      "longitude": 98.87053
+     },
+     "altitude_ft": 0,
+     "flight_level": "0 FT",
+     "recommended_airspeed_kts": 145,
+     "airspeed_type": "IAS",
+     "verified": true,
+     "source": "OurAirports"
+    }
+   ]
+  },
+  {
+   "route_id": "KNO-KUL",
+   "corridor": "Kuala Lumpur - Medan",
+   "origin": {
+    "iata": "KNO",
+    "icao": "WIMM",
+    "airport": "Kualanamu International Airport",
+    "city": "Medan / Deli Serdang"
+   },
+   "destination": {
+    "iata": "KUL",
+    "icao": "WMKK",
+    "airport": "Kuala Lumpur International Airport",
+    "city": "Sepang / Kuala Lumpur"
+   },
+   "distance_nm": 180,
+   "path_nm": 187,
+   "est_flight_duration_min": 55,
+   "daily_flights_avg": 6,
+   "ats_airway": "direct",
+   "departure_runway": "05",
+   "arrival_runway": "14R",
+   "cruise_level": "FL230",
+   "route_string": "WIMM/05 PUGER WMKK/14R",
+   "source": {
+    "type": "airway route (generated)",
+    "reference": "data/procedures/enroute/56_WIMM_WMKK.json",
+    "note": "Native test copy: PUGER, then direct Kuala Lumpur"
+   },
+   "waypoints": [
+    {
+     "sequence": 1,
+     "code": "WIMM",
+     "description": "Kualanamu International Airport (Departure, runway 05)",
+     "phase": "SID / Initial Climb",
+     "airway": "direct",
+     "position": {
+      "latitude": 3.63787,
+      "longitude": 98.87053
+     },
+     "altitude_ft": 0,
+     "flight_level": "0 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": true,
+     "source": "OurAirports"
+    },
+    {
+     "sequence": 2,
+     "code": "KNO05D",
+     "description": "Departure fix, runway 05 heading + 8 NM (extrapolated)",
+     "phase": "SID / Initial Climb",
+     "airway": "SID (extrapolated)",
+     "position": {
+      "latitude": 3.74438,
+      "longitude": 98.97653
+     },
+     "altitude_ft": 3000,
+     "flight_level": "3000 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": false,
+     "source": "extrapolated"
+    },
+    {
+     "sequence": 3,
+     "code": "PUGER",
+     "description": "Enroute fix PUGER",
+     "phase": "Cruise",
+     "airway": "direct",
+     "position": {
+      "latitude": 3.39972,
+      "longitude": 100.29194
+     },
+     "altitude_ft": 23000,
+     "flight_level": "FL230",
+     "recommended_airspeed_kts": 473,
+     "airspeed_type": "TAS",
+     "verified": true,
+     "source": "Flight Plan Database navdata"
+    },
+    {
+     "sequence": 4,
+     "code": "KUL14R",
+     "description": "Initial approach fix, 12 NM final runway 14R (extrapolated)",
+     "phase": "Final Approach",
+     "airway": "STAR / approach (extrapolated)",
+     "position": {
+      "latitude": 2.90932,
+      "longitude": 101.58666
+     },
+     "altitude_ft": 3600,
+     "flight_level": "3600 FT",
+     "recommended_airspeed_kts": 210,
+     "airspeed_type": "IAS",
+     "verified": false,
+     "source": "extrapolated"
+    },
+    {
+     "sequence": 5,
+     "code": "WMKK",
+     "description": "Kuala Lumpur International Airport (Arrival, runway 14R)",
+     "phase": "Final Approach",
+     "airway": "direct",
+     "position": {
+      "latitude": 2.72829,
+      "longitude": 101.70801
+     },
+     "altitude_ft": 100,
+     "flight_level": "100 FT",
+     "recommended_airspeed_kts": 145,
+     "airspeed_type": "IAS",
+     "verified": true,
+     "source": "OurAirports"
+    }
+   ]
+  }
+ ],
+ "real": [
+  "  'KUL-KNO': R(['PUGER'], 'direct', { kind: 'airway route (generated)', ref: 'data/procedures/enroute/56_WMKK_WIMM.json' }, 'Native test copy: direct PUGER, then the Kualanamu arrival'),",
+  "  'KNO-KUL': R(['PUGER'], 'direct', { kind: 'airway route (generated)', ref: 'data/procedures/enroute/56_WIMM_WMKK.json' }, 'Native test copy: PUGER, then direct Kuala Lumpur'),"
+ ],
+ "puger": "PUGER: [3.399722, 100.291944]"
+}

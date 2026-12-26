@@ -1,0 +1,8 @@
+const seen = new Set(), big = []; let tot = 0; const q = [[globalThis.__jl, 'jl']]; const by = new Map(); const add = (p, n) => { const k = p.split('.').slice(0, 5).join('.').replace(/\[\d+\]/g, '[]'); by.set(k, (by.get(k) || 0) + n); };
+const scan = (tag) => { seen.clear(); by.clear(); tot = 0; let str = 0; const q = [[globalThis.__jl, 'jl']]; let k = 0; while (k < q.length && k < 6e6) { const [o, p] = q[k]; q[k++] = 0; if (seen.has(o)) continue; seen.add(o);
+  if (ArrayBuffer.isView(o)) { if (!seen.has(o.buffer)) { seen.add(o.buffer); tot += o.buffer.byteLength; add(p, o.buffer.byteLength); } continue; }
+  if (Array.isArray(o)) { add(p, o.length * 8); tot += o.length * 8; } else add(p, 80);
+  let vals; try { vals = o instanceof Map ? [...o].map(([a, b], i) => ['[' + i + ']', b]) : o instanceof Set ? [...o].map((v, i) => ['[' + i + ']', v]) : Array.isArray(o) ? (typeof o[0] === 'number' ? [] : o.map((v, i) => ['[' + i + ']', v])) : Object.entries(o).map(([a, b]) => ['.' + a, b]); } catch { continue; }
+  for (const [n, v] of vals) { if (v && typeof v === 'object') q.push([v, p + n]); else if (typeof v === 'string' && v.length > 1000) str += v.length; } }
+  log(tag, 'mem', st().memMB, 'objects', seen.size, 'arrays MB', Math.round(tot / 1048576), 'long strings MB', Math.round(str / 1048576)); for (const [p, n] of [...by].sort((a, b) => b[1] - a[1]).slice(0, 22)) log('  ', Math.round(n / 1048576), p); };
+N.gc(); await sleep(800); scan('menu'); await __app.fly({ route: 'KUL-KNO' }); g.boarding.finish(); for (let i = 0; i < 40; i++) { frame(1); await sleep(3); } N.gc(); await sleep(800); scan('stand');

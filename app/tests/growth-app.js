@@ -1,0 +1,6 @@
+frame(1);
+// the same flight again and again through the app's own frame call (as in play): nothing may stay behind
+const clean = async () => { for (let i = 0; i < 3; i++) { N.gc(); await sleep(150); } };
+const flyApp = async () => { const R0 = g.render, H0 = g.hud.draw, M0 = g.minimap.draw, z = () => {}; g.render = g.hud.draw = g.minimap.draw = z; let n = 0; while (g.state === 'playing' && !g.mission.failed && n < 90000) { for (let i = 0; i < 40 && g.state === 'playing'; i++) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __frame(tv, 0); n++; } await sleep(0); } g.render = R0; g.hud.draw = H0; g.minimap.draw = M0; g.timeScale = 1; return n; };
+let q0 = 0; const r0 = __raf; globalThis.__raf = (t) => (q0 = r0(t)); const T0 = N.now();
+for (let i = 0; i < 9 && N.now() - T0 < 75000; i++) { await __app.fly({ route: i % 2 ? 'BTJ-SBG' : 'SBG-BTJ', aircraft: 'b738', auto: true, weather: 'fair', slot: 'morning' }); g.boarding.finish(); const n = await flyApp(); for (let q = 0; q < 4; q++) { frame(1); await sleep(2); } g.toMenu(); frame(1); await clean(); const h = N.heapStats(); log('HEAP', i, g.state, 'frames', n, 'queue', q0, 'heap', (h.heapSize / 1048576).toFixed(1), 'objects', h.objectCount, 'mem', st().memMB, 'geo', g.renderer.info.memory.geometries); }

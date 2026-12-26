@@ -1,0 +1,6 @@
+// the sound code alone: engine levels, gear, flaps, touchdown; the same script runs in the browser engine for comparison
+g.initAudio(); const A = g.audio; log('context', !!A.ctx, 'nodes', N.audNodes());
+const ac = { n1: 0.05, ias: 5, V: 2, y: 100, airbrake: 0, stallWarn: false, onGround: true, crashed: false, gearPos: 1, flapPos: 0.2, flapTarget: 0.2 };
+const parts = [['idle', {}, 4], ['takeoff', { n1: 0.95, ias: 60, V: 60 }, 5], ['gear up', { n1: 0.95, ias: 85, V: 85, onGround: false, y: 200, gear: -0.12 }, 9], ['flaps', { n1: 0.6, ias: 110, V: 110, flap: 1 }, 5], ['cruise', { n1: 0.75, ias: 130, V: 220 }, 4], ['touchdown', { n1: 0.1, ias: 70, V: 70, down: 1 }, 3]];
+let mix = 0; for (const [name, o, sec] of parts) { const { gear, flap, down, ...st } = o; Object.assign(ac, st); if (flap) ac.flapTarget = 1; for (let i = 0; i < sec * 60; i++) { if (gear) ac.gearPos = Math.max(0, ac.gearPos + gear / 60); if (flap) ac.flapPos = Math.min(1, ac.flapPos + 0.25 / 60); if (down) { if (i < 60) ac.y -= 2 / 60; else ac.onGround = true; } else if (!ac.onGround) ac.y += 0.05; A.update(ac, false, true, 1 / 60); __soundFlush(); { const t = N.now(); N.audRender(1 / 60); mix += N.now() - t; } } }
+N.audSave('sound'); log('mixing', (mix / 300).toFixed(1), '% of one core'); log('nodes at the end', N.audNodes()); A.setEngineType(g.constructor && { engineName: 'PW127' });
