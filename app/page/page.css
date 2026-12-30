@@ -1,0 +1,6 @@
+html, body { background: transparent !important; }
+#menu-bg .bg { transition: none !important; }
+.modes { grid-template-columns: 1fr 1fr 1fr; }
+#fr-tods { display: flex; flex-wrap: wrap; gap: 6px; }
+#pane-free .btn { width: auto; }
+#fr-back { width: 100% !important; padding: 4px; }

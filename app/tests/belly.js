@@ -1,0 +1,5 @@
+// belly camera of one aircraft: gear down on the ground, moving and up; pictures belly-*
+N.size(1512, 860, 2); __resize(1512, 860, 2); g.last = tv; await __app.fly({ route: 'CGK-SIN', weather: 'fair', slot: 'noon', aircraft: 'b38m', auto: true }); g.boarding.finish();
+const hold = g.simStep; g.camMode = 'belly'; const look = async (name, n = 25) => { for (let i = 0; i < n; i++) { frame(1); await sleep(1); } N.wait(); N.shot(name); }; await look('belly-ground');
+const R = g.render, H = g.hud.draw, M0 = g.minimap.draw, z = () => {}; g.render = g.hud.draw = g.minimap.draw = z; let n = 0; while (!(g.mission.phase === 'ENROUTE' && g.ac.agl > 600) && n++ < 40000) { tv += 34; g.timeScale = g.canAccelerate() ? 8 : 1; g.nextFrameT = undefined; __frame(tv, 0); if (n % 40 === 0) await sleep(0); } g.render = R; g.hud.draw = H; g.minimap.draw = M0; g.timeScale = 1; g.simStep = z;
+for (const [k, v] of [['up', 0], ['half', 0.5], ['down', 1]]) { g.ac.gearPos = v; await look('belly-air-' + k); } log('END', g.camMode, g.ac.gearPos, 'errors', globalThis.__errors || 0); N.exit(0);

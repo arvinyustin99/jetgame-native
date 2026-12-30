@@ -1,6 +1,7 @@
 # JETLINE native test (2026-12-25, M1 Pro, 14 GPU cores)
 
 Question: how much faster is a Metal renderer than the web game on the same KUL scene? Nothing here is part of the game.
+The folders `scenes/` and `metal/` were removed on 26 December 2026; this page keeps the results.
 `web/` is a snapshot of the working copy (v2.0 in progress), with test switches added to `web/src/main.js` only.
 
 | Folder | What |

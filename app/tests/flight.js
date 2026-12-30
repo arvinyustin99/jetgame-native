@@ -1,5 +1,5 @@
 // gate to gate on autopilot, 8x where the game allows it, without drawing; pictures and timings at chosen moments
-N.music = ((f) => (n) => { log('music', n || 'quiet', 'phase', g.mission.phase, 'alt', Math.round(g.ac.y / 0.3048)); })(N.music);
+N.music = ((f) => (n) => { log('music', n || 'quiet', 'phase', g.mission ? g.mission.phase : 'none', 'alt', Math.round(g.ac.y / 0.3048)); })(N.music);
 g.last = tv; await __app.fly({ route: 'KUL-KNO', weather: 'cloudy', slot: 'morning', aircraft: 'b738', auto: true }); g.boarding.finish();
 const R0 = g.render, H0 = g.hud.draw, M0 = g.minimap.draw, z = () => {}; const skip = (on) => { g.render = on ? z : R0; g.hud.draw = on ? z : H0; g.minimap.draw = on ? z : M0; };
 const shot = async (name) => { skip(false); g.timeScale = 1; const js = [], gpu = [], enc = [], hud = []; for (let i = 0; i < 14; i++) { frame(1); await sleep(2); N.wait(); if (i > 3) { js.push(__t.js); hud.push(__t.hud); gpu.push(st().gpu); enc.push(st().enc); } } N.shot(name); log('SHOT', name, 'phase', g.mission.phase, 'alt', Math.round(g.ac.y / 0.3048), 'ms: js', med(js).toFixed(1), 'hud', med(hud).toFixed(1), 'encode', med(enc).toFixed(2), 'gpu', med(gpu).toFixed(1), 'gpu max', Math.max(...gpu).toFixed(1), 'mem', st().memMB); skip(true); };
